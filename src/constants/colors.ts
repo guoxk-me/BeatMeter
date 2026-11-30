@@ -1,4 +1,4 @@
-// BeatMeter Color System - Calm Sport Dark
+// BeatMeter dark color palette
 export const colors = {
   background: '#111111',
   backgroundSecondary: '#181818',

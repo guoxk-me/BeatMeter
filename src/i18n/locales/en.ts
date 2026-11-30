@@ -30,14 +30,6 @@ export interface Translations {
   alertImportFailTitle: string;
   alertImportFailMessage: string;
 
-  // Presets
-  presets: {
-    walk:   { label: string; description: string };
-    jog:    { label: string; description: string };
-    tempo:  { label: string; description: string };
-    sprint: { label: string; description: string };
-  };
-
   // Sound presets
   soundPresets: Record<string, { label: string; description: string }>;
 
@@ -72,13 +64,6 @@ export const en: Translations = {
   alertImportSuccessMessage: (name: string) => `Switched to custom sound: ${name}`,
   alertImportFailTitle: 'Import Failed',
   alertImportFailMessage: 'Cannot use this WAV file. Please verify the file is valid and in standard WAV format.',
-
-  presets: {
-    walk:   { label: 'Walk',   description: 'Easy walk' },
-    jog:    { label: 'Jog',    description: 'Aerobic jog' },
-    tempo:  { label: 'Tempo',  description: 'Pace training' },
-    sprint: { label: 'Sprint', description: 'High-intensity sprint' },
-  },
 
   soundPresets: {
     'classic-click':  { label: 'Classic Click',  description: 'Short and clear, great for steady beats' },

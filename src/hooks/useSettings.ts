@@ -6,13 +6,6 @@ import type { LanguagePreference } from '../i18n';
 
 const SETTINGS_KEY = '@beatmeter_settings';
 
-export type AppModule = 'metronome' | 'fitness';
-
-export interface TrainingSessionRecord {
-  durationMs: number;
-  endedAt: string;
-}
-
 export interface Settings {
   bpm: number;
   hapticEnabled: boolean;
@@ -22,8 +15,6 @@ export interface Settings {
   customSoundUri: string | null;
   customSoundName: string | null;
   languagePreference: LanguagePreference;
-  activeModule: AppModule;
-  recentTraining: TrainingSessionRecord | null;
 }
 
 const DEFAULT_SETTINGS: Settings = {
@@ -35,24 +26,6 @@ const DEFAULT_SETTINGS: Settings = {
   customSoundUri: null,
   customSoundName: null,
   languagePreference: 'system',
-  activeModule: 'metronome',
-  recentTraining: null,
-};
-
-const sanitizeSettings = (parsed: Partial<Settings>): Settings => {
-  const activeModule = parsed.activeModule === 'fitness' ? 'fitness' : 'metronome';
-  const recentTraining = parsed.recentTraining
-    && typeof parsed.recentTraining.durationMs === 'number'
-    && typeof parsed.recentTraining.endedAt === 'string'
-    ? parsed.recentTraining
-    : null;
-
-  return {
-    ...DEFAULT_SETTINGS,
-    ...parsed,
-    activeModule,
-    recentTraining,
-  };
 };
 
 export function useSettings() {
@@ -65,7 +38,12 @@ export function useSettings() {
         const stored = await AsyncStorage.getItem(SETTINGS_KEY);
         if (stored) {
           const parsed = JSON.parse(stored) as Partial<Settings>;
-          setSettings(sanitizeSettings(parsed));
+          // Only restore current preferences so older navigation and session data cannot return.
+          const restored = { ...DEFAULT_SETTINGS };
+          for (const key of Object.keys(DEFAULT_SETTINGS) as (keyof Settings)[]) {
+            if (Object.prototype.hasOwnProperty.call(parsed, key)) Object.assign(restored, { [key]: parsed[key] });
+          }
+          setSettings(restored);
         }
       } catch (err) {
         console.warn('[useSettings] load failed:', err);
@@ -92,8 +70,6 @@ export function useSettings() {
   const setSoundPresetId = useCallback((soundPresetId: string) => saveSettings({ soundPresetId }), [saveSettings]);
   const setCustomSound = useCallback((customSoundUri: string | null, customSoundName: string | null) => saveSettings({ customSoundUri, customSoundName }), [saveSettings]);
   const setLanguagePreference = useCallback((languagePreference: LanguagePreference) => saveSettings({ languagePreference }), [saveSettings]);
-  const setActiveModule = useCallback((activeModule: AppModule) => saveSettings({ activeModule }), [saveSettings]);
-  const setRecentTraining = useCallback((recentTraining: TrainingSessionRecord | null) => saveSettings({ recentTraining }), [saveSettings]);
 
   return {
     settings,
@@ -105,8 +81,6 @@ export function useSettings() {
     setSoundPresetId,
     setCustomSound,
     setLanguagePreference,
-    setActiveModule,
-    setRecentTraining,
     saveSettings,
   };
 }

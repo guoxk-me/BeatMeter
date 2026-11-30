@@ -1,13 +1,13 @@
 # BeatMeter
 
-> TempoFit uses SwiftUI and AVFoundation on iOS, and Expo / React Native on Android. The `rn` branch preserves the original React Native code.
+> BeatMeter uses SwiftUI and AVFoundation on iOS, and Expo / React Native on Android. The `react-native` branch preserves the original React Native code.
 
 <p align="center">
   <img src="./assets/icon.png" alt="BeatMeter Logo" width="120" />
 </p>
 
 <p align="center">
-  <strong>Running & Fitness Tempo Metronome</strong>
+  <strong>Metronome</strong>
 </p>
 
 <p align="center">
@@ -33,14 +33,14 @@
 
 ## 📱 Overview
 
-BeatMeter is a tempo control metronome app designed specifically for running and fitness. With preset tempo rhythms, it helps users maintain a steady pace during exercise, improving workout efficiency.
+BeatMeter is a metronome with adjustable tempo, tap tempo, and custom sounds.
 
 ### Key Features
 
 | Feature | Description |
 |---------|-------------|
 | 🎵 **Precise Beat** | BPM range 40-220 with accurate tempo control |
-| 🏃 **Running Presets** | Walk (110), Jog (160), Tempo (170), Sprint (180) BPM |
+| **Tempo presets** | 110, 160, 170, and 180 BPM |
 | 👆 **Tap Tempo** | Tap rhythm to automatically calculate target BPM |
 | 📳 **Haptic Feedback** | Vibration feedback on each beat - no need to watch the screen |
 | 🎶 **Custom Sounds** | Import custom WAV sound files |
@@ -176,14 +176,9 @@ The Swift target builds directly in Xcode. To launch from the repository root us
 - **Long Press**: Hold buttons for rapid BPM changes
 - **Tap Tempo**: Tap screen 3+ times to auto-calculate BPM
 
-### Running Presets
+### Tempo presets
 
-| Preset | BPM | Use Case |
-|--------|-----|----------|
-| Walk | 110 | Light walking, warm-up |
-| Jog | 160 | Aerobic jogging, long distance |
-| Tempo | 170 | Pace training, tempo run |
-| Sprint | 180 | High intensity, intervals |
+Tap 110, 160, 170, or 180 BPM to change the tempo.
 
 ### Settings
 

@@ -35,7 +35,7 @@ export const AboutPanel: React.FC<AboutPanelProps> = ({
             <Text style={styles.cardTitle}>产品说明</Text>
             <Text style={styles.paragraph}>{APP_DESCRIPTION}</Text>
             <Text style={styles.paragraph}>本项目由 AI 辅助生成，但所有对外展示内容都经过人工整理与审核。</Text>
-            <Text style={styles.paragraph}>当前版本完全免费，适合作为训练前节奏辅助和动作参考工具使用。</Text>
+            <Text style={styles.paragraph}>当前版本完全免费。</Text>
           </View>
           <View style={styles.card}>
             <Text style={styles.cardTitle}>开发说明</Text>

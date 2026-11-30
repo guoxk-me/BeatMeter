@@ -11,12 +11,12 @@
         }
       }
     },
-    "About TempoFit": {
+    "About BeatMeter": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "关于 TempoFit"
+            "value": "关于 BeatMeter"
           }
         }
       }
@@ -101,16 +101,6 @@
         }
       }
     },
-    "Fitness": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "健身指导"
-          }
-        }
-      }
-    },
     "Follow system": {
       "localizations": {
         "zh-Hans": {
@@ -151,42 +141,12 @@
         }
       }
     },
-    "Jog": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻松跑"
-          }
-        }
-      }
-    },
     "Language": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "语言"
-          }
-        }
-      }
-    },
-    "Metronome": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "节拍器"
-          }
-        }
-      }
-    },
-    "Metronome and fitness guide for running and strength training.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "为跑步和力量训练提供节拍、动作与器械指导。"
           }
         }
       }
@@ -231,6 +191,16 @@
         }
       }
     },
+    "Set a tempo or tap along to find the beat.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整节拍速度，也可以轻点屏幕测出速度。"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "zh-Hans": {
@@ -261,16 +231,6 @@
         }
       }
     },
-    "Sprint": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "冲刺"
-          }
-        }
-      }
-    },
     "Stop": {
       "localizations": {
         "zh-Hans": {
@@ -296,7 +256,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "节奏"
+            "value": "速度"
           }
         }
       }
@@ -327,16 +287,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "音量"
-          }
-        }
-      }
-    },
-    "Walk": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "步行"
           }
         }
       }

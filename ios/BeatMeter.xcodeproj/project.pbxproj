@@ -12,8 +12,6 @@
 		0D67525D19894C8E8E83C992 /* tempo-fit-app.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */; };
 		9B37045539CD4B5EB711B4A2 /* metronome.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F7EB71608B42268322FFE7 /* metronome.swift */; };
 		9D27F745D7A64CCEB5000F79 /* beat-audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200AEF6DF7A4134BBFDFB2B /* beat-audio.swift */; };
-		7890447DFD344A1B89C389CD /* fitness-guide.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E74B3B307F477596D182B9 /* fitness-guide.swift */; };
-		6979BA44D5B6435D982220EB /* fitness-guide.json in Resources */ = {isa = PBXBuildFile; fileRef = B35314490AC341E784C659CE /* fitness-guide.json */; };
 		EB6C948EB52348109BBB645A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */; };
 		EF27F9ABCE99472094145B87 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D511614924DB41898EF45899 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -26,8 +24,6 @@
 		C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "tempo-fit-app.swift"; path = "BeatMeter/tempo-fit-app.swift"; sourceTree = "<group>"; };
 		D0F7EB71608B42268322FFE7 /* metronome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "metronome.swift"; path = "BeatMeter/metronome.swift"; sourceTree = "<group>"; };
 		B200AEF6DF7A4134BBFDFB2B /* beat-audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "beat-audio.swift"; path = "BeatMeter/beat-audio.swift"; sourceTree = "<group>"; };
-		E9E74B3B307F477596D182B9 /* fitness-guide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "fitness-guide.swift"; path = "BeatMeter/fitness-guide.swift"; sourceTree = "<group>"; };
-		B35314490AC341E784C659CE /* fitness-guide.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "fitness-guide.json"; path = "BeatMeter/fitness-guide.json"; sourceTree = "<group>"; };
 		3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "Localizable.xcstrings"; path = "BeatMeter/Localizable.xcstrings"; sourceTree = "<group>"; };
 		D511614924DB41898EF45899 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "PrivacyInfo.xcprivacy"; path = "BeatMeter/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -49,8 +45,6 @@
 				C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */,
 				D0F7EB71608B42268322FFE7 /* metronome.swift */,
 				B200AEF6DF7A4134BBFDFB2B /* beat-audio.swift */,
-				E9E74B3B307F477596D182B9 /* fitness-guide.swift */,
-				B35314490AC341E784C659CE /* fitness-guide.json */,
 				3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */,
 				D511614924DB41898EF45899 /* PrivacyInfo.xcprivacy */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -154,7 +148,6 @@
 			files = (
 				EB6C948EB52348109BBB645A /* Localizable.xcstrings in Resources */,
 				EF27F9ABCE99472094145B87 /* PrivacyInfo.xcprivacy in Resources */,
-				6979BA44D5B6435D982220EB /* fitness-guide.json in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
 			);
@@ -167,7 +160,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7890447DFD344A1B89C389CD /* fitness-guide.swift in Sources */,
 				9D27F745D7A64CCEB5000F79 /* beat-audio.swift in Sources */,
 				9B37045539CD4B5EB711B4A2 /* metronome.swift in Sources */,
 				0D67525D19894C8E8E83C992 /* tempo-fit-app.swift in Sources */,

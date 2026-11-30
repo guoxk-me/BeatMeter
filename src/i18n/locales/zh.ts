@@ -29,13 +29,6 @@ export const zh: Translations = {
   alertImportFailTitle: '导入失败',
   alertImportFailMessage: '无法使用这个 WAV 文件，请确认文件可用且为标准 WAV 格式。',
 
-  presets: {
-    walk:   { label: '步行',   description: '轻松步行' },
-    jog:    { label: '轻松跑', description: '有氧慢跑' },
-    tempo:  { label: '节奏跑', description: '配速训练' },
-    sprint: { label: '冲刺',   description: '高强冲刺' },
-  },
-
   soundPresets: {
     'classic-click':  { label: '经典 Click',     description: '短促清晰，适合稳定打拍' },
     'soft-beep':      { label: '柔和 Beep',      description: '更圆润柔和，长时间听感更轻' },

@@ -6,30 +6,21 @@ private let tempoAccent = Color(red: 0.20, green: 0.78, blue: 0.48)
 
 @main
 @MainActor
-struct TempoFitApp: App {
+struct BeatMeterApp: App {
     @StateObject private var metronome = Metronome()
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("language") private var language = "system"
-    @AppStorage("module") private var module = "metronome"
     @State private var sheet: ToolSheet?
 
     var body: some Scene {
         WindowGroup {
-            TabView(selection: $module) {
-                NavigationStack {
-                    MetronomeScreen(metronome: metronome)
-                        .navigationTitle("TempoFit")
-                        .toolbar {
-                            Button { sheet = .settings } label: { Label("Settings", systemImage: "gearshape") }
-                            Button { sheet = .about } label: { Label("About", systemImage: "info.circle") }
-                        }
-                }.tabItem { Label("Metronome", systemImage: "metronome") }.tag("metronome")
-                NavigationStack {
-                    FitnessScreen()
-                        .toolbar {
-                            Button { sheet = .about } label: { Label("About", systemImage: "info.circle") }
-                        }
-                }.tabItem { Label("Fitness", systemImage: "figure.strengthtraining.traditional") }.tag("fitness")
+            NavigationStack {
+                MetronomeScreen(metronome: metronome)
+                    .navigationTitle("BeatMeter")
+                    .toolbar {
+                        Button { sheet = .settings } label: { Label("Settings", systemImage: "gearshape") }
+                        Button { sheet = .about } label: { Label("About", systemImage: "info.circle") }
+                    }
             }
             .sheet(item: $sheet) { selected in
                 NavigationStack {
@@ -38,10 +29,10 @@ struct TempoFitApp: App {
                             SoundSettings(metronome: metronome, language: $language)
                         } else {
                             List {
-                                Text("Metronome and fitness guide for running and strength training.")
+                                Text("Set a tempo or tap along to find the beat.")
                                 LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                                 Link("feedback@tempofit.app", destination: URL(string: "mailto:feedback@tempofit.app")!)
-                            }.navigationTitle("About TempoFit")
+                            }.navigationTitle("About BeatMeter")
                         }
                     }.toolbar { Button("Done") { sheet = nil } }
                 }
@@ -69,15 +60,7 @@ struct TempoFitApp: App {
 
 struct MetronomeScreen: View {
     @ObservedObject var metronome: Metronome
-    private struct Pace {
-        let name: LocalizedStringKey
-        let bpm: Int
-    }
-    private let presets: [Pace] = [
-        Pace(name: "Walk", bpm: 110), Pace(name: "Jog", bpm: 160),
-        Pace(name: "Tempo", bpm: 170), Pace(name: "Sprint", bpm: 180),
-    ]
-
+    private let tempoPresets = [110, 160, 170, 180]
     var body: some View {
         GeometryReader { geometry in
             ScrollView {
@@ -109,15 +92,14 @@ struct MetronomeScreen: View {
                                in: 40...220, step: 1) { Text("Tempo") }
                     }
                     HStack(spacing: 6) {
-                        ForEach(presets, id: \.bpm) { preset in
-                            Button { metronome.changeTempo(to: preset.bpm) } label: {
-                                VStack(spacing: 6) {
-                                    Text(preset.name).font(.caption)
-                                    Text(verbatim: "\(preset.bpm)").font(.headline.monospacedDigit())
-                                }.frame(maxWidth: .infinity)
+                        ForEach(tempoPresets, id: \.self) { bpm in
+                            Button { metronome.changeTempo(to: bpm) } label: {
+                                Text(verbatim: "\(bpm) BPM")
+                                    .font(.subheadline.monospacedDigit())
+                                    .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.bordered)
-                            .tint(preset.bpm == metronome.bpm ? tempoAccent : .secondary)
+                            .tint(bpm == metronome.bpm ? tempoAccent : .secondary)
                         }
                     }
                     Spacer(minLength: 0)

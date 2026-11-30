@@ -1,50 +1,36 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, presets } from '../constants';
-import type { Preset } from '../constants';
-import { useI18n, type LanguagePreference } from '../i18n';
+import { colors, tempoPresets } from '../constants';
 
 interface PresetButtonsProps {
   currentBpm: number;
-  onSelectPreset: (preset: Preset) => void;
-  languagePreference: LanguagePreference;
+  onSelectPreset: (bpm: number) => void;
 }
 
 export const PresetButtons: React.FC<PresetButtonsProps> = ({
   currentBpm,
   onSelectPreset,
-  languagePreference,
 }) => {
-  const { t } = useI18n(languagePreference);
   return (
     <View style={styles.container}>
       <View style={styles.grid}>
-        {presets.map((preset) => {
-          const isActive = currentBpm === preset.bpm;
+        {tempoPresets.map((bpm) => {
+          const isActive = currentBpm === bpm;
           return (
             <Pressable
-              key={preset.id}
+              key={bpm}
               style={({ pressed }) => [
                 styles.button,
                 isActive && styles.buttonActive,
                 pressed && styles.buttonPressed,
               ]}
-              onPress={() => onSelectPreset(preset)}
+              onPress={() => onSelectPreset(bpm)}
             >
               {/* Active left accent bar */}
               {isActive && <View style={styles.activeBar} />}
 
-              <View style={styles.content}>
-                <Text style={[styles.label, isActive && styles.labelActive]}>
-                  {t.presets[preset.id as keyof typeof t.presets]?.label ?? preset.label}
-                </Text>
-                <Text style={[styles.description, isActive && styles.descriptionActive]}>
-                  {t.presets[preset.id as keyof typeof t.presets]?.description ?? preset.description}
-                </Text>
-              </View>
-
               <Text style={[styles.bpmValue, isActive && styles.bpmValueActive]}>
-                {preset.bpm}
+                {bpm} BPM
               </Text>
             </Pressable>
           );
@@ -70,6 +56,7 @@ const styles = StyleSheet.create({
     width: '47.5%',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colors.surface,
     borderRadius: 10,
     borderWidth: 1,
@@ -98,32 +85,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
-  },
-
-  content: {
-    flex: 1,
-    marginLeft: 4,
-  },
-
-  label: {
-    fontSize: 15,
-    fontWeight: '600' as const,
-    color: colors.textSecondary,
-  },
-
-  labelActive: {
-    color: colors.primary,
-  },
-
-  description: {
-    fontSize: 12,
-    color: colors.textMuted,
-    marginTop: 2,
-  },
-
-  descriptionActive: {
-    color: colors.primary,
-    opacity: 0.7,
   },
 
   bpmValue: {

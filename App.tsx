@@ -28,8 +28,7 @@ import {
   getSoundPresetLabel,
 } from './src/constants';
 import { useMetronome, useSettings } from './src/hooks';
-import { AboutPanel, BPMDisplay, FitnessGuidanceView, PlaybackControls, PresetButtons, SettingsPanel } from './src/components';
-import type { Preset } from './src/constants/presets';
+import { AboutPanel, BPMDisplay, PlaybackControls, PresetButtons, SettingsPanel } from './src/components';
 import { MIN_BPM, MAX_BPM } from './src/constants';
 import { isLikelyWavFile, persistCustomWav } from './src/utils/customSound';
 import { readWavFileAsMonoAudio } from './src/utils/wav'
@@ -43,15 +42,12 @@ const clamp = (value: number, min: number, max: number) => {
 function AppScreen() {
   const [settingsVisible, setSettingsVisible] = useState(false);
   const [aboutVisible, setAboutVisible] = useState(false);
-  const [trainingStartedAt, setTrainingStartedAt] = useState<number | null>(null);
-  const [currentTrainingDurationMs, setCurrentTrainingDurationMs] = useState(0);
   const insets = useSafeAreaInsets();
   const { height: windowHeight } = useWindowDimensions();
   const {
     settings, isLoaded,
     setHapticEnabled, setSoundEnabled, setVolume,
     setBpm: persistBpm, setSoundPresetId, setCustomSound, setLanguagePreference,
-    setActiveModule, setRecentTraining,
   } = useSettings();
 
   const effectiveSoundPresetId = useMemo(
@@ -81,20 +77,6 @@ function AppScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!trainingStartedAt) {
-      setCurrentTrainingDurationMs(0);
-      return;
-    }
-
-    setCurrentTrainingDurationMs(Date.now() - trainingStartedAt);
-    const timer = setInterval(() => {
-      setCurrentTrainingDurationMs(Date.now() - trainingStartedAt);
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [trainingStartedAt]);
-
   const handleTap = useCallback(() => {
     const now = Date.now();
     if (tapResetTimer.current) clearTimeout(tapResetTimer.current);
@@ -112,7 +94,6 @@ function AppScreen() {
   }, [setBpm, persistBpm]);
 
   const handleBpmChange = useCallback((v: number) => { setBpm(v); persistBpm(v); }, [setBpm, persistBpm]);
-  const handlePresetSelect = useCallback((p: Preset) => { setBpm(p.bpm); persistBpm(p.bpm); }, [setBpm, persistBpm]);
   const handleHapticChange = useCallback((v: boolean) => setHapticEnabled(v), [setHapticEnabled]);
   const handleSoundChange = useCallback((v: boolean) => setSoundEnabled(v), [setSoundEnabled]);
   const handleVolumeChange = useCallback((v: number) => setVolume(v), [setVolume]);
@@ -141,28 +122,6 @@ function AppScreen() {
       Alert.alert(t.alertImportFailTitle, t.alertImportFailMessage);
     }
   }, [setCustomSound, setSoundPresetId]);
-
-  const handleModuleChange = useCallback((nextModule: 'metronome' | 'fitness') => {
-    setActiveModule(nextModule);
-  }, [setActiveModule]);
-
-  const handleStartTraining = useCallback(() => {
-    setTrainingStartedAt(Date.now());
-  }, []);
-
-  const handleStopTraining = useCallback(() => {
-    if (!trainingStartedAt) return;
-
-    const record = {
-      durationMs: Math.max(0, Date.now() - trainingStartedAt),
-      endedAt: new Date().toISOString(),
-    };
-
-    setTrainingStartedAt(null);
-    setCurrentTrainingDurationMs(0);
-    setRecentTraining(record);
-    Alert.alert('训练已记录', `最近一次训练时长：${Math.round(record.durationMs / 1000)} 秒`);
-  }, [setRecentTraining, trainingStartedAt]);
 
   const handleOpenExternal = useCallback(async (url: string | null | undefined, label: string) => {
     const isPlaceholder = !url || url.includes('example.com');
@@ -198,7 +157,7 @@ function AppScreen() {
 
   if (!isLoaded) return null;
 
-  const shellHeaderHeight = 132;
+  const shellHeaderHeight = 68;
   const contentHeight = Math.max(windowHeight - shellHeaderHeight, 420);
   const topSpacer = clamp(insets.top * 0.18 + 8, 8, 18);
   const bottomDock = clamp(insets.bottom + 16, 24, 40);
@@ -232,79 +191,30 @@ function AppScreen() {
           </Pressable>
         </View>
 
-        <View style={styles.moduleSwitchRow}>
-          <Pressable
-            style={({ pressed }) => [
-              styles.moduleButton,
-              settings.activeModule === 'metronome' && styles.moduleButtonActive,
-              pressed && styles.moduleButtonPressed,
-            ]}
-            onPress={() => handleModuleChange('metronome')}
-          >
-            <Ionicons name='musical-notes-outline' size={16} color={settings.activeModule === 'metronome' ? colors.background : colors.primary} />
-            <Text style={[
-              styles.moduleButtonText,
-              settings.activeModule === 'metronome' && styles.moduleButtonTextActive,
-            ]}
-            >
-              节拍器
-            </Text>
-          </Pressable>
-
-          <Pressable
-            style={({ pressed }) => [
-              styles.moduleButton,
-              settings.activeModule === 'fitness' && styles.moduleButtonActive,
-              pressed && styles.moduleButtonPressed,
-            ]}
-            onPress={() => handleModuleChange('fitness')}
-          >
-            <Ionicons name='barbell-outline' size={16} color={settings.activeModule === 'fitness' ? colors.background : colors.primary} />
-            <Text style={[
-              styles.moduleButtonText,
-              settings.activeModule === 'fitness' && styles.moduleButtonTextActive,
-            ]}
-            >
-              健身指导
-            </Text>
-          </Pressable>
-        </View>
-
-        {settings.activeModule === 'metronome' ? (
-          <View style={[styles.metronomeLayout, { paddingTop: topSpacer }]}> 
-            <View style={[styles.topGroup, { height: topSectionHeight }]}> 
-              <BPMDisplay
-                bpm={bpm} isPlaying={isPlaying} currentBeat={currentBeat}
-                onTap={handleTap} onSettingsPress={() => setSettingsVisible(true)}
-                onBpmChange={handleBpmChange}
-                availableHeight={topSectionHeight}
-              />
-            </View>
-
-            <View style={[styles.middleGap, { height: middleGap }]} />
-
-            <View style={[styles.bottomGroup, { paddingBottom: bottomDock }]}> 
-              <View style={styles.divider} />
-              <PresetButtons currentBpm={bpm} onSelectPreset={handlePresetSelect} languagePreference={settings.languagePreference} />
-              <View style={styles.divider} />
-              <PlaybackControls
-                isPlaying={isPlaying}
-                onPlayPause={toggle}
-                onStop={stop}
-                soundLabel={getSoundPresetLabel(effectiveSoundPresetId, settings.customSoundName)}
-              />
-            </View>
+        <View style={[styles.metronomeLayout, { paddingTop: topSpacer }]}>
+          <View style={[styles.topGroup, { height: topSectionHeight }]}>
+            <BPMDisplay
+              bpm={bpm} isPlaying={isPlaying} currentBeat={currentBeat}
+              onTap={handleTap} onSettingsPress={() => setSettingsVisible(true)}
+              onBpmChange={handleBpmChange}
+              availableHeight={topSectionHeight}
+            />
           </View>
-        ) : (
-          <FitnessGuidanceView
-            recentTraining={settings.recentTraining}
-            isTrainingActive={Boolean(trainingStartedAt)}
-            currentTrainingDurationMs={currentTrainingDurationMs}
-            onStartTraining={handleStartTraining}
-            onStopTraining={handleStopTraining}
-            onOpenAbout={() => setAboutVisible(true)}
-          />
-        )}
+
+          <View style={[styles.middleGap, { height: middleGap }]} />
+
+          <View style={[styles.bottomGroup, { paddingBottom: bottomDock }]}>
+            <View style={styles.divider} />
+            <PresetButtons currentBpm={bpm} onSelectPreset={handleBpmChange} />
+            <View style={styles.divider} />
+            <PlaybackControls
+              isPlaying={isPlaying}
+              onPlayPause={toggle}
+              onStop={stop}
+              soundLabel={getSoundPresetLabel(effectiveSoundPresetId, settings.customSoundName)}
+            />
+          </View>
+        </View>
 
         <AboutPanel
           visible={aboutVisible}
@@ -384,40 +294,6 @@ const styles = StyleSheet.create({
   },
   aboutIconButtonPressed: {
     backgroundColor: colors.surfacePressed,
-  },
-  moduleSwitchRow: {
-    flexDirection: 'row',
-    gap: 10,
-    paddingHorizontal: 20,
-    marginTop: 16,
-    marginBottom: 10,
-  },
-  moduleButton: {
-    flex: 1,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row',
-    gap: 8,
-  },
-  moduleButtonActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  moduleButtonPressed: {
-    opacity: 0.88,
-  },
-  moduleButtonText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: colors.primary,
-  },
-  moduleButtonTextActive: {
-    color: colors.background,
   },
   metronomeLayout: {
     flex: 1,

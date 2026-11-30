@@ -1,13 +1,13 @@
 # BeatMeter 节拍器
 
-> TempoFit 的 iOS 版使用 SwiftUI 和 AVFoundation，Android 版使用 Expo 和 React Native。`rn` 分支保存原 React Native 代码。
+> BeatMeter 的 iOS 版使用 SwiftUI 和 AVFoundation，Android 版使用 Expo 和 React Native。`react-native` 分支保存原 React Native 代码。
 
 <p align="center">
   <img src="./assets/icon.png" alt="BeatMeter Logo" width="120" />
 </p>
 
 <p align="center">
-  <strong>跑步 & 健身步频控制节拍器</strong>
+  <strong>节拍器</strong>
 </p>
 
 <p align="center">
@@ -33,14 +33,14 @@
 
 ## 📱 应用简介
 
-BeatMeter 是一款专为跑步和健身设计的步频控制节拍器应用。通过预设的步频节奏，帮助用户在运动时保持稳定的步伐节奏，提升运动效果。
+BeatMeter 支持调速、点按测速和自定义节拍音色。
 
 ### 核心功能
 
 | 功能 | 描述 |
 |------|------|
 | 🎵 **精确节拍** | BPM 范围 40-220，支持精确的节拍控制 |
-| 🏃 **跑步预设** | 步行(110)、轻松跑(160)、节奏跑(170)、冲刺(180) BPM |
+| **速度预设** | 110、160、170、180 BPM |
 | 👆 **敲击测速** | Tap Tempo 功能，通过敲击自动计算目标 BPM |
 | 📳 **触觉反馈** | 每拍振动提示，无需观看屏幕即可感知节奏 |
 | 🎶 **自定义音效** | 支持导入自定义 WAV 音效文件 |
@@ -176,14 +176,9 @@ Swift 工程可直接在 Xcode 中构建。已安装 Node.js 和 iOS 模拟器�
 - **长按加速**：长按按钮可快速增减 BPM
 - **敲击测速**：连续敲击屏幕 3 次以上自动计算 BPM
 
-### 跑步预设
+### 速度预设
 
-| 预设 | BPM | 适用场景 |
-|------|-----|----------|
-| 步行 | 110 | 轻松步行、热身 |
-| 轻松跑 | 160 | 有氧慢跑、长距离 |
-| 节奏跑 | 170 | 配速训练、节奏跑 |
-| 冲刺 | 180 | 高强度冲刺、间歇训练 |
+轻点 110、160、170 或 180 BPM 即可切换速度。
 
 ### 设置选项
 
@@ -217,7 +212,7 @@ BeatMeter/
 │   │   └── base64.ts        # Base64 编码
 │   └── constants/            # 常量定义
 │       ├── colors.ts         # 颜色主题
-│       ├── presets.ts        # 步频预设
+│       ├── presets.ts        # 速度预设
 │       └── sounds.ts         # 音效配置
 ├── assets/                   # 静态资源
 │   └── sounds/               # 音效文件
