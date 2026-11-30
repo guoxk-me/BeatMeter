@@ -1,6 +1,6 @@
 # BeatMeter
 
-> A pure AI-generated metronome app built with Expo and React Native. Designed for running and fitness enthusiasts who need precise tempo control during workouts.
+> TempoFit uses SwiftUI and AVFoundation on iOS, and Expo / React Native on Android. The `rn` branch preserves the original React Native code.
 
 <p align="center">
   <img src="./assets/icon.png" alt="BeatMeter Logo" width="120" />
@@ -53,6 +53,7 @@ BeatMeter is a tempo control metronome app designed specifically for running and
 
 | Technology | Purpose |
 |------------|---------|
+| SwiftUI / AVFoundation | Native iOS interface and audio playback |
 | [Expo](https://expo.dev) | Cross-platform mobile development framework |
 | [React Native](https://reactnative.dev) | Native mobile UI framework |
 | [TypeScript](https://www.typescriptlang.org) | Type-safe JavaScript |
@@ -160,15 +161,9 @@ The built APK is located in:
 
 ### Build iOS App
 
-```bash
-# Install CocoaPods dependencies (macOS only)
-cd ios && pod install && cd ..
+Open `ios/BeatMeter.xcodeproj` in Xcode 15 or later. Choose the **BeatMeter** scheme and an iPhone or iPad running iOS 16 or later, then press **⌘R**. For a physical device, select your development team under Signing & Capabilities.
 
-# Run on iOS Simulator (macOS only)
-npm run ios
-```
-
-> **Note**: iOS builds are only supported on macOS with Xcode installed.
+The Swift target builds directly in Xcode. To launch from the repository root using Node.js and an installed simulator, run `npm run ios`.
 
 ---
 

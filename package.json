@@ -4,9 +4,9 @@
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
-    "prebuild": "expo prebuild",
+    "prebuild": "expo prebuild --platform android",
     "android": "expo run:android",
-    "ios": "expo run:ios",
+    "ios": "node scripts/run-ios.mjs",
     "web": "expo start --web",
     "build:android": "JAVA_HOME=\"${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}\" ANDROID_HOME=\"${ANDROID_HOME:-$HOME/Library/Android/sdk}\" ANDROID_SDK_ROOT=\"${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}\" sh -c 'cd android && ./gradlew assembleDebug'",
     "build:apk": "NODE_ENV=production JAVA_HOME=\"${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}\" ANDROID_HOME=\"${ANDROID_HOME:-$HOME/Library/Android/sdk}\" ANDROID_SDK_ROOT=\"${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/Library/Android/sdk}}\" sh -c 'cd android && ./gradlew assembleRelease'"

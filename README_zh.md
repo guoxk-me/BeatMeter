@@ -1,6 +1,6 @@
 # BeatMeter 节拍器
 
-> 纯 AI 生成的节拍器应用，使用 Expo 和 React Native 构建。专为跑步和健身爱好者设计，帮助在锻炼时保持精确的步频控制。
+> TempoFit 的 iOS 版使用 SwiftUI 和 AVFoundation，Android 版使用 Expo 和 React Native。`rn` 分支保存原 React Native 代码。
 
 <p align="center">
   <img src="./assets/icon.png" alt="BeatMeter Logo" width="120" />
@@ -53,6 +53,7 @@ BeatMeter 是一款专为跑步和健身设计的步频控制节拍器应用。�
 
 | 技术 | 用途 |
 |------|------|
+| SwiftUI / AVFoundation | iOS 原生界面和音频播放 |
 | [Expo](https://expo.dev) | 跨平台移动应用开发框架 |
 | [React Native](https://reactnative.dev) | 原生移动 UI 框架 |
 | [TypeScript](https://www.typescriptlang.org) | 类型安全的 JavaScript |
@@ -160,15 +161,9 @@ npm run build:apk
 
 ### 构建 iOS 应用
 
-```bash
-# 安装 CocoaPods 依赖（仅 macOS）
-cd ios && pod install && cd ..
+使用 Xcode 15 或更新版本打开 `ios/BeatMeter.xcodeproj`，选择 **BeatMeter** Scheme 和 iOS 16 或更新版本的 iPhone 或 iPad，按 **⌘R** 运行。真机运行时，在 Signing & Capabilities 中选择自己的开发团队。
 
-# 在 iOS 模拟器运行（仅 macOS）
-npm run ios
-```
-
-> **注意**：iOS 构建仅在 macOS 上支持，需要安装 Xcode。
+Swift 工程可直接在 Xcode 中构建。已安装 Node.js 和 iOS 模拟器时，也可以在仓库根目录运行 `npm run ios`。
 
 ---
 

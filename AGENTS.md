@@ -4,11 +4,11 @@ Guidance for coding agents working in this repository.
 
 ## Repository snapshot
 
-- App type: Expo + React Native mobile app
-- Language: TypeScript
+- App type: native SwiftUI iOS app and Expo + React Native Android app (original snapshot on `rn`)
+- Languages: Swift (iOS), TypeScript (React Native)
 - Package manager: npm (`package-lock.json` is present)
 - TypeScript mode: strict (`tsconfig.json` sets `strict: true`)
-- Primary entry: `App.tsx`
+- Primary entries: `ios/BeatMeter/tempo-fit-app.swift` and `App.tsx`
 - Current feature focus: metronome playback, BPM controls, settings persistence, custom WAV import
 
 ## Source layout
@@ -20,6 +20,8 @@ Guidance for coding agents working in this repository.
 - `src/constants/` — colors, presets, sound preset metadata, shared constants
 - `assets/` — icons, splash, bundled assets
 - `android/` — native Android project used by `build:apk`
+- `ios/BeatMeter.xcodeproj` — standalone SwiftUI target. Open it directly in Xcode or use `npm run ios` with a simulator.
+- For a simulator build without launching: `xcodebuild -project ios/BeatMeter.xcodeproj -scheme BeatMeter -destination 'generic/platform=iOS Simulator' build`
 
 ## Install
 
@@ -47,7 +49,7 @@ npx tsc --noEmit
 ### What each command does
 
 - `npm run start` — starts the Expo dev server (for development)
-- `npm run prebuild` — generates native iOS and Android projects using Expo prebuild
+- `npm run prebuild` — generates the Android project using Expo prebuild
 - `npm run android` — runs the app on Android device/emulator (requires Android SDK + emulator/device)
 - `npm run ios` — runs the app on iOS simulator (requires Xcode + simulator)
 - `npm run web` — starts Expo in web mode (for quick testing)
@@ -199,7 +201,7 @@ Follow existing local patterns unless the task explicitly changes them.
 
 - `npm run start` — starts Expo dev server (QR code for mobile, or browser for web)
 - `npm run web` — starts Expo in web mode (runs in browser)
-- `npm run prebuild` — regenerates native iOS/Android projects (run after adding new native modules)
+- `npm run prebuild` — regenerates the Android project (run after adding new native modules)
 
 ### Environment Setup
 
@@ -301,7 +303,6 @@ This project includes native Android and iOS project files, so it can be built o
 | npm >= 9 | ✅ | ✅ | ✅ |
 | Android Studio | ✅ | ✅ | ✅ |
 | Xcode | ✅ (macOS only) | ❌ | ❌ |
-| CocoaPods | ✅ (macOS only) | ❌ | ❌ |
 
 ### Steps to build after clone
 
@@ -316,8 +317,7 @@ npm install
 # 3. Android: Build APK (both platforms work)
 npm run build:apk
 
-# 4. iOS: Install pods and build (macOS only)
-cd ios && pod install && cd ..
+# 4. iOS: run the Swift target (macOS, Xcode 15+, iOS 16+ simulator)
 npm run ios
 ```
 
