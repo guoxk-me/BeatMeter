@@ -30,7 +30,7 @@ export const PresetButtons: React.FC<PresetButtonsProps> = ({
               {isActive && <View style={styles.activeBar} />}
 
               <Text style={[styles.bpmValue, isActive && styles.bpmValueActive]}>
-                {bpm} BPM
+                {bpm}
               </Text>
             </Pressable>
           );

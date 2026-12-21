@@ -5,6 +5,8 @@ import { colors } from '../constants';
 
 interface PlaybackControlsProps {
   isPlaying: boolean;
+  playPauseLabel: string;
+  stopLabel: string;
   onPlayPause: () => void;
   onStop: () => void;
   soundLabel?: string;
@@ -12,6 +14,8 @@ interface PlaybackControlsProps {
 
 export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
   isPlaying,
+  playPauseLabel,
+  stopLabel,
   onPlayPause,
   onStop,
   soundLabel,
@@ -25,6 +29,8 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
         {/* Stop */}
         <Pressable
           style={({ pressed }) => [styles.stopBtn, pressed && styles.stopBtnPressed]}
+          accessibilityRole='button'
+          accessibilityLabel={stopLabel}
           onPress={onStop}
         >
           <Ionicons name="stop" size={22} color={colors.textSecondary} />
@@ -36,12 +42,15 @@ export const PlaybackControls: React.FC<PlaybackControlsProps> = ({
             styles.playBtn,
             pressed && styles.playBtnPressed,
           ]}
+          accessibilityRole='button'
+          accessibilityLabel={playPauseLabel}
           onPress={onPlayPause}
         >
           {isPlaying
             ? <Ionicons name="pause" size={28} color={colors.background} />
             : <Ionicons name="play" size={28} color={colors.background} style={{ marginLeft: 3 }} />
           }
+          <Text style={styles.playLabel}>{playPauseLabel}</Text>
         </Pressable>
       </View>
     </View>
@@ -86,8 +95,11 @@ const styles = StyleSheet.create({
   },
 
   playBtn: {
-    width: 72,
-    height: 72,
+    minWidth: 150,
+    minHeight: 64,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    gap: 8,
     borderRadius: 36,
     backgroundColor: colors.primary,
     justifyContent: 'center',
@@ -97,6 +109,12 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.35,
     shadowRadius: 12,
     elevation: 8,
+  },
+
+  playLabel: {
+    color: colors.background,
+    fontSize: 18,
+    fontWeight: '700',
   },
 
   playBtnPressed: {

@@ -10,6 +10,7 @@ export interface Settings {
   bpm: number;
   hapticEnabled: boolean;
   soundEnabled: boolean;
+  shouldPauseForMusic: boolean;
   volume: number;
   soundPresetId: string;
   customSoundUri: string | null;
@@ -21,6 +22,7 @@ const DEFAULT_SETTINGS: Settings = {
   bpm: DEFAULT_BPM,
   hapticEnabled: true,
   soundEnabled: true,
+  shouldPauseForMusic: false,
   volume: 1.0,
   soundPresetId: DEFAULT_SOUND_PRESET_ID,
   customSoundUri: null,
@@ -66,6 +68,7 @@ export function useSettings() {
   const setBpm = useCallback((bpm: number) => saveSettings({ bpm }), [saveSettings]);
   const setHapticEnabled = useCallback((hapticEnabled: boolean) => saveSettings({ hapticEnabled }), [saveSettings]);
   const setSoundEnabled = useCallback((soundEnabled: boolean) => saveSettings({ soundEnabled }), [saveSettings]);
+  const setShouldPauseForMusic = useCallback((shouldPauseForMusic: boolean) => saveSettings({ shouldPauseForMusic }), [saveSettings]);
   const setVolume = useCallback((volume: number) => saveSettings({ volume: Math.max(0, Math.min(1, volume)) }), [saveSettings]);
   const setSoundPresetId = useCallback((soundPresetId: string) => saveSettings({ soundPresetId }), [saveSettings]);
   const setCustomSound = useCallback((customSoundUri: string | null, customSoundName: string | null) => saveSettings({ customSoundUri, customSoundName }), [saveSettings]);
@@ -78,6 +81,7 @@ export function useSettings() {
     setHapticEnabled,
     setSoundEnabled,
     setVolume,
+    setShouldPauseForMusic,
     setSoundPresetId,
     setCustomSound,
     setLanguagePreference,

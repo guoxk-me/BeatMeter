@@ -161,12 +161,32 @@
         }
       }
     },
-    "Play": {
+    "Pause metronome": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放"
+            "value": "暂停节拍器"
+          }
+        }
+      }
+    },
+    "Paused for other audio. Tap Start run to resume.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已为其他音频暂停，点「开始跟跑」可重试。"
+          }
+        }
+      }
+    },
+    "Play together": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时播放"
           }
         }
       }
@@ -231,6 +251,16 @@
         }
       }
     },
+    "Start run": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始跟跑"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "zh-Hans": {
@@ -241,22 +271,22 @@
         }
       }
     },
-    "Tap tempo": {
+    "Tap with each step (3 or more)": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "敲击测速"
+            "value": "跟着脚步点按，至少 3 次"
           }
         }
       }
     },
-    "Tempo": {
+    "Target cadence": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "速度"
+            "value": "目标步频"
           }
         }
       }
@@ -291,12 +321,32 @@
         }
       }
     },
+    "When other music plays": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他音乐播放时"
+          }
+        }
+      }
+    },
     "Woodblock": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "木鱼"
+          }
+        }
+      }
+    },
+    "steps/min · one beat per step": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步/分钟 · 每步一拍"
           }
         }
       }

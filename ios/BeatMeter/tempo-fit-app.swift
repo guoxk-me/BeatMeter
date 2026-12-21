@@ -43,7 +43,7 @@ struct BeatMeterApp: App {
             .onChange(of: scenePhase) { phase in metronome.setForeground(phase == .active) }
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) { note in
                 if note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue,
-                   metronome.isPlaying { metronome.stop() }
+                   metronome.isPlaying { metronome.pauseForOtherAudio() }
             }
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification).receive(on: RunLoop.main)) { note in
                 if note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt == AVAudioSession.RouteChangeReason.oldDeviceUnavailable.rawValue,
@@ -69,7 +69,8 @@ struct MetronomeScreen: View {
                     VStack(spacing: 6) {
                         Text(verbatim: "\(metronome.bpm)")
                             .font(.system(size: 88, weight: .bold, design: .rounded)).monospacedDigit()
-                        Text(verbatim: "BPM").font(.headline).foregroundStyle(.secondary)
+                        // One beat cues one footfall, so the saved tempo is also the target cadence.
+                        Text("steps/min · one beat per step").font(.headline).foregroundStyle(.secondary)
                     }
                     HStack(spacing: 14) {
                         ForEach(0..<BeatAudio.beatsPerBar, id: \.self) { beat in
@@ -78,23 +79,23 @@ struct MetronomeScreen: View {
                                 .frame(width: active ? 34 : 16, height: 12)
                         }
                     }.accessibilityHidden(true)
-                    Button("Tap tempo") { metronome.tap() }
+                    Button("Tap with each step (3 or more)") { metronome.tap() }
                         .buttonStyle(.bordered).controlSize(.large)
                     VStack(spacing: 12) {
                         HStack {
-                            Text("Tempo").font(.headline)
+                            Text("Target cadence").font(.headline)
                             Spacer()
-                            Stepper("Tempo", value: Binding(get: { metronome.bpm }, set: metronome.changeTempo(to:)),
+                            Stepper("Target cadence", value: Binding(get: { metronome.bpm }, set: metronome.changeTempo(to:)),
                                     in: BeatAudio.tempoRange).labelsHidden()
                         }
                         Slider(value: Binding(get: { Double(metronome.bpm) },
                                               set: { metronome.changeTempo(to: Int($0)) }),
-                               in: 40...220, step: 1) { Text("Tempo") }
+                               in: 40...220, step: 1) { Text("Target cadence") }
                     }
                     HStack(spacing: 6) {
                         ForEach(tempoPresets, id: \.self) { bpm in
                             Button { metronome.changeTempo(to: bpm) } label: {
-                                Text(verbatim: "\(bpm) BPM")
+                                Text(verbatim: "\(bpm)")
                                     .font(.subheadline.monospacedDigit())
                                     .frame(maxWidth: .infinity)
                             }
@@ -107,7 +108,7 @@ struct MetronomeScreen: View {
                         Button {
                             if metronome.isPlaying { metronome.stop() } else { metronome.play() }
                         } label: {
-                            Label(metronome.isPlaying ? "Pause" : "Play", systemImage: metronome.isPlaying ? "pause.fill" : "play.fill")
+                            Label(metronome.isPlaying ? "Pause" : "Start run", systemImage: metronome.isPlaying ? "pause.fill" : "play.fill")
                                 .frame(maxWidth: .infinity)
                         }.buttonStyle(.borderedProminent)
                         Button { metronome.stop() } label: { Label("Stop", systemImage: "stop.fill") }
@@ -115,6 +116,10 @@ struct MetronomeScreen: View {
                     }.controlSize(.large)
                     (metronome.voice == .custom ? Text(verbatim: metronome.customName ?? "WAV") : Text(LocalizedStringKey(metronome.voice.rawValue)))
                         .font(.footnote).foregroundStyle(.secondary)
+                    if metronome.isPausedForMusic {
+                        Text("Paused for other audio. Tap Start run to resume.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     if metronome.playbackFailed {
                         Text("Playback failed. Check the audio output or select another sound.")
                             .font(.footnote).foregroundStyle(.red)
@@ -138,6 +143,10 @@ struct SoundSettings: View {
     var body: some View {
         Form {
             Section("Playback") {
+                Picker("When other music plays", selection: $metronome.shouldPauseForMusic) {
+                    Text("Play together").tag(false)
+                    Text("Pause metronome").tag(true)
+                }
                 Toggle("Beat sound", isOn: $metronome.hasSound)
                 Toggle("Haptic feedback", isOn: $metronome.hasHaptics)
                 LabeledContent("Volume") { Text(metronome.volume, format: .percent) }

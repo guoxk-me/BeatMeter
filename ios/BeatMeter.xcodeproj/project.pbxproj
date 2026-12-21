@@ -3,13 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 46;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0D67525D19894C8E8E83C992 /* tempo-fit-app.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		0D67525D19894C8E8E83C992 /* tempo-fit-app.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */; };
 		9B37045539CD4B5EB711B4A2 /* metronome.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F7EB71608B42268322FFE7 /* metronome.swift */; };
 		9D27F745D7A64CCEB5000F79 /* beat-audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200AEF6DF7A4134BBFDFB2B /* beat-audio.swift */; };
 		EB6C948EB52348109BBB645A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */; };
@@ -20,12 +20,12 @@
 		13B07F961A680F5B00A75B9A /* BeatMeter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeatMeter.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = BeatMeter/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = BeatMeter/Info.plist; sourceTree = "<group>"; };
+		3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = BeatMeter/Localizable.xcstrings; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = BeatMeter/SplashScreen.storyboard; sourceTree = "<group>"; };
-		C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "tempo-fit-app.swift"; path = "BeatMeter/tempo-fit-app.swift"; sourceTree = "<group>"; };
-		D0F7EB71608B42268322FFE7 /* metronome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "metronome.swift"; path = "BeatMeter/metronome.swift"; sourceTree = "<group>"; };
 		B200AEF6DF7A4134BBFDFB2B /* beat-audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "beat-audio.swift"; path = "BeatMeter/beat-audio.swift"; sourceTree = "<group>"; };
-		3F94D8BB95CE4F8F9624D177 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "Localizable.xcstrings"; path = "BeatMeter/Localizable.xcstrings"; sourceTree = "<group>"; };
-		D511614924DB41898EF45899 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = "PrivacyInfo.xcprivacy"; path = "BeatMeter/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		C11F9B8B2EBC476BA5DAB21D /* tempo-fit-app.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "tempo-fit-app.swift"; path = "BeatMeter/tempo-fit-app.swift"; sourceTree = "<group>"; };
+		D0F7EB71608B42268322FFE7 /* metronome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = metronome.swift; path = BeatMeter/metronome.swift; sourceTree = "<group>"; };
+		D511614924DB41898EF45899 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = BeatMeter/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -118,6 +118,7 @@
 				LastUpgradeCheck = 1130;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
+						DevelopmentTeam = 897L7KGATV;
 						LastSwiftMigration = 1250;
 					};
 				};
@@ -175,19 +176,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 897L7KGATV;
 				INFOPLIST_FILE = BeatMeter/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.beatmeter.app";
-				PRODUCT_NAME = "BeatMeter";
+				PRODUCT_BUNDLE_IDENTIFIER = com.beatmeter.app;
+				PRODUCT_NAME = BeatMeter;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				VERSIONING_SYSTEM = "apple-generic";
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
 		};
@@ -197,18 +196,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 897L7KGATV;
 				INFOPLIST_FILE = BeatMeter/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.beatmeter.app";
-				PRODUCT_NAME = "BeatMeter";
+				PRODUCT_BUNDLE_IDENTIFIER = com.beatmeter.app;
+				PRODUCT_NAME = BeatMeter;
 				SWIFT_VERSION = 5.0;
-				VERSIONING_SYSTEM = "apple-generic";
 				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
 		};
@@ -260,10 +257,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					/usr/lib/swift,
-					"$(inherited)",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = "\"$(inherited)\"";
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -312,10 +306,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = (
-					/usr/lib/swift,
-					"$(inherited)",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = "\"$(inherited)\"";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;

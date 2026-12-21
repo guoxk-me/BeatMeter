@@ -21,7 +21,6 @@ import {
   APP_DISPLAY_NAME,
   APP_FEEDBACK_EMAIL,
   APP_FEEDBACK_URL,
-  APP_TAGLINE,
   colors,
   CUSTOM_SOUND_PRESET_ID,
   DEFAULT_SOUND_PRESET_ID,
@@ -46,7 +45,7 @@ function AppScreen() {
   const { height: windowHeight } = useWindowDimensions();
   const {
     settings, isLoaded,
-    setHapticEnabled, setSoundEnabled, setVolume,
+    setHapticEnabled, setSoundEnabled, setVolume, setShouldPauseForMusic,
     setBpm: persistBpm, setSoundPresetId, setCustomSound, setLanguagePreference,
   } = useSettings();
 
@@ -59,13 +58,14 @@ function AppScreen() {
 
   const { t } = useI18n(settings.languagePreference);
 
-  const { bpm, isPlaying, currentBeat, toggle, stop, setBpm } = useMetronome(
+  const { bpm, isPlaying, isPausedForMusic, currentBeat, toggle, stop, setBpm } = useMetronome(
     settings.bpm,
     settings.hapticEnabled,
     settings.soundEnabled,
     settings.volume,
     effectiveSoundPresetId,
     settings.customSoundUri,
+    settings.shouldPauseForMusic,
   );
 
   const tapTimestamps = useRef<number[]>([]);
@@ -181,7 +181,7 @@ function AppScreen() {
         <View style={styles.shellHeader}>
           <View style={styles.brandWrap}>
             <Text style={styles.brandTitle}>{APP_DISPLAY_NAME}</Text>
-            <Text style={styles.brandSubtitle}>{APP_TAGLINE}</Text>
+            <Text style={styles.brandSubtitle}>{t.runningMetronome}</Text>
           </View>
           <Pressable
             style={({ pressed }) => [styles.aboutIconButton, pressed && styles.aboutIconButtonPressed]}
@@ -197,6 +197,8 @@ function AppScreen() {
               bpm={bpm} isPlaying={isPlaying} currentBeat={currentBeat}
               onTap={handleTap} onSettingsPress={() => setSettingsVisible(true)}
               onBpmChange={handleBpmChange}
+              tapBpmLabel={t.tapBpm}
+              cadenceUnit={t.cadenceUnit}
               availableHeight={topSectionHeight}
             />
           </View>
@@ -209,9 +211,11 @@ function AppScreen() {
             <View style={styles.divider} />
             <PlaybackControls
               isPlaying={isPlaying}
+              playPauseLabel={isPlaying ? t.pauseBeat : t.startRun}
+              stopLabel={t.stopBeat}
               onPlayPause={toggle}
               onStop={stop}
-              soundLabel={getSoundPresetLabel(effectiveSoundPresetId, settings.customSoundName)}
+              soundLabel={isPausedForMusic ? t.pausedForMusic : getSoundPresetLabel(effectiveSoundPresetId, settings.customSoundName)}
             />
           </View>
         </View>
@@ -234,6 +238,8 @@ function AppScreen() {
           hasCustomSound={Boolean(settings.customSoundUri)}
           onHapticChange={handleHapticChange}
           onSoundChange={handleSoundChange}
+          shouldPauseForMusic={settings.shouldPauseForMusic}
+          onMusicConflictChange={setShouldPauseForMusic}
           onVolumeChange={handleVolumeChange}
           onSoundPresetChange={handleSoundPresetChange}
           onImportCustomSound={handleImportCustomSound}

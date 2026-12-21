@@ -2,12 +2,15 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { createAudioPlayer, setAudioModeAsync } from 'expo-audio';
 import type { AudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
-import { AppState } from 'react-native';
+import { AppState, NativeModules, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system/legacy';
 import { EncodingType } from 'expo-file-system/legacy';
 import { DEFAULT_BPM, MAX_BPM, MIN_BPM } from '../constants';
 import { CUSTOM_SOUND_PRESET_ID } from '../constants/sounds';
 import { buildLoopWavBase64, getPresetAudioData, readWavFileAsMonoAudio } from '../utils/wav';
+
+const musicPlayback = NativeModules.BeatMeterMusicPlayback as
+  { isMusicPlaying(): Promise<boolean> } | undefined;
 
 const BEATS_PER_BAR = 4;
 const UI_REFRESH_MS = 40;
@@ -26,11 +29,15 @@ export function useMetronome(
   volume: number = 1.0,
   soundPresetId: string,
   customSoundUri?: string | null,
+  shouldPauseForMusic = false,
 ) {
   const [bpm, setBpmState] = useState(initialBpm);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentBeat, setCurrentBeat] = useState(0);
 
+  const [isPausedForMusic, setIsPausedForMusic] = useState(false);
+  const pauseForMusicRef = useRef(shouldPauseForMusic);
+  const isStartingRef = useRef(false);
   const playerRef = useRef<AudioPlayer | null>(null);
   const soundEnabledRef = useRef(soundEnabled);
   const hapticEnabledRef = useRef(hapticEnabled);
@@ -141,7 +148,7 @@ export function useMetronome(
     await setAudioModeAsync({
       playsInSilentMode: true,
       shouldPlayInBackground: true,
-      interruptionMode: 'mixWithOthers',
+      interruptionMode: pauseForMusicRef.current ? 'doNotMix' : 'mixWithOthers',
     });
   }, []);
 
@@ -166,8 +173,7 @@ export function useMetronome(
     return targetUri;
   }, [getAudioData]);
 
-  const prepareLoopPlayer = useCallback(async (): Promise<AudioPlayer | null> => {
-    const generationToken = ++generationTokenRef.current;
+  const prepareLoopPlayer = useCallback(async (generationToken: number): Promise<AudioPlayer | null> => {
     const loopUri = await buildLoopFileAsync();
 
     if (generationToken !== generationTokenRef.current) return null;
@@ -184,7 +190,9 @@ export function useMetronome(
     return player;
   }, [buildLoopFileAsync]);
 
-  const stop = useCallback(async () => {
+  const stop = useCallback(() => {
+    isStartingRef.current = false;
+    setIsPausedForMusic(false);
     generationTokenRef.current += 1;
     isPlayingRef.current = false;
     playbackStartedAtRef.current = null;
@@ -202,28 +210,50 @@ export function useMetronome(
   }, [clearHapticTimer, clearUiInterval]);
 
   const startPlayback = useCallback(async () => {
+    const generation = ++generationTokenRef.current;
+    isStartingRef.current = true;
+    setIsPausedForMusic(false);
+    let nextPlayer: AudioPlayer | null = null;
     try {
       await ensureAudioMode();
+      if (generation !== generationTokenRef.current) return;
+      nextPlayer = await prepareLoopPlayer(generation);
+      if (!nextPlayer) return;
+
+      // Check before requesting focus so a run started over music yields to that music.
+      if (pauseForMusicRef.current && !isPlayingRef.current && musicPlayback) {
+        const musicIsPlaying = await musicPlayback.isMusicPlaying();
+        if (generation !== generationTokenRef.current || musicIsPlaying) {
+          nextPlayer.remove();
+          if (generation === generationTokenRef.current) setIsPausedForMusic(true);
+          return;
+        }
+      }
     } catch (error) {
-      console.warn('[useMetronome] failed to apply audio mode:', error);
+      nextPlayer?.remove();
+      console.warn('[useMetronome] failed to prepare playback:', error);
       return;
+    } finally {
+      if (generation === generationTokenRef.current) isStartingRef.current = false;
     }
-
-    let nextPlayer: AudioPlayer | null = null;
-
-    try {
-      nextPlayer = await prepareLoopPlayer();
-    } catch (error) {
-      console.warn('[useMetronome] failed to prepare loop player:', error);
-      return;
-    }
-
-    if (!nextPlayer) return;
 
     const previousPlayer = playerRef.current;
     const startedAt = Date.now();
 
     try {
+      if (Platform.OS === 'android' && pauseForMusicRef.current) {
+        const player = nextPlayer;
+        let hasPlayed = false;
+        player.addListener('playbackStatusUpdate', (status) => {
+          if (playerRef.current !== player || !isPlayingRef.current) return;
+          if (status.playing) hasPlayed = true;
+          // A focus loss pauses the native loop. Stop haptics and cancel pending rebuilds too.
+          if (hasPlayed && !status.playing && status.isLoaded && !status.isBuffering) {
+            stop();
+            setIsPausedForMusic(true);
+          }
+        });
+      }
       nextPlayer.play();
     } catch (error) {
       console.warn('[useMetronome] failed to start playback:', error);
@@ -248,43 +278,35 @@ export function useMetronome(
       startUiClock();
       scheduleNextHaptic();
     }
-  }, [ensureAudioMode, prepareLoopPlayer, scheduleNextHaptic, startUiClock, triggerHapticForBeat]);
+  }, [ensureAudioMode, prepareLoopPlayer, scheduleNextHaptic, startUiClock, stop, triggerHapticForBeat]);
 
   const play = useCallback(async () => {
     if (isPlayingRef.current) return;
     await startPlayback();
   }, [startPlayback]);
 
-  const pause = useCallback(async () => {
-    if (!isPlayingRef.current) return;
-    generationTokenRef.current += 1;
-    isPlayingRef.current = false;
-    clearUiInterval();
-    clearHapticTimer();
-    setIsPlaying(false);
-
-    const activePlayer = playerRef.current;
-    if (activePlayer) {
-      try { activePlayer.pause(); } catch { /* ignore */ }
-    }
-
-    playbackStartedAtRef.current = null;
-    setCurrentBeat(0);
-  }, [clearHapticTimer, clearUiInterval]);
-
   const toggle = useCallback(async () => {
     if (isPlayingRef.current) {
-      await pause();
+      stop();
     } else {
       await play();
     }
-  }, [pause, play]);
+  }, [stop, play]);
 
   const setBpm = useCallback((nextBpm: number) => {
     const clamped = Math.max(MIN_BPM, Math.min(MAX_BPM, Math.round(nextBpm)));
     bpmRef.current = clamped;
     setBpmState(clamped);
   }, []);
+
+  useEffect(() => {
+    if (pauseForMusicRef.current === shouldPauseForMusic) return;
+    pauseForMusicRef.current = shouldPauseForMusic;
+    const shouldRestart = isPlayingRef.current || isStartingRef.current;
+    // Release the old player and its audio focus before starting with the new policy.
+    stop();
+    if (shouldRestart) void startPlayback();
+  }, [shouldPauseForMusic, startPlayback, stop]);
 
   // Lifecycle
   useEffect(() => {
@@ -354,5 +376,5 @@ export function useMetronome(
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bpm]);
 
-  return { bpm, isPlaying, currentBeat, play, pause, stop, toggle, setBpm };
+  return { bpm, isPlaying, currentBeat, isPausedForMusic, play, pause: stop, stop, toggle, setBpm };
 }

@@ -1,7 +1,12 @@
 import type { Translations } from './en';
 
 export const zh: Translations = {
-  tapBpm: 'TAP BPM',
+  tapBpm: '跟着脚步点按，至少 3 次',
+  cadenceUnit: '步/分钟 · 每步一拍',
+  runningMetronome: '跑步节拍器',
+  startRun: '开始跟跑',
+  pauseBeat: '暂停',
+  stopBeat: '停止',
 
   settings: '设置',
   done: '完成',
@@ -14,6 +19,10 @@ export const zh: Translations = {
   reimportCustomWav: '重新导入自定义 WAV',
   hapticFeedback: '触觉反馈',
   hapticFeedbackSub: '仅在前台提供每拍震动提示',
+  musicConflict: '其他音乐播放时',
+  playTogether: '同时播放',
+  pauseMetronome: '暂停节拍器',
+  pausedForMusic: '已为其他音频暂停，点「开始跟跑」可重试。',
   beatSound: '节拍音效',
   beatSoundSub: '关闭后静音播放，但保持节拍状态',
   volume: '音量',

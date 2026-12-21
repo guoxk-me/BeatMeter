@@ -1,6 +1,11 @@
 export interface Translations {
   // Main screen
   tapBpm: string;
+  cadenceUnit: string;
+  runningMetronome: string;
+  startRun: string;
+  pauseBeat: string;
+  stopBeat: string;
 
   // Settings panel
   settings: string;
@@ -14,6 +19,10 @@ export interface Translations {
   reimportCustomWav: string;
   hapticFeedback: string;
   hapticFeedbackSub: string;
+  musicConflict: string;
+  playTogether: string;
+  pauseMetronome: string;
+  pausedForMusic: string;
   beatSound: string;
   beatSoundSub: string;
   volume: string;
@@ -37,7 +46,12 @@ export interface Translations {
 }
 
 export const en: Translations = {
-  tapBpm: 'TAP BPM',
+  tapBpm: 'Tap with each step (3 or more)',
+  cadenceUnit: 'steps/min · one beat per step',
+  runningMetronome: 'Running metronome',
+  startRun: 'Start run',
+  pauseBeat: 'Pause',
+  stopBeat: 'Stop',
 
   settings: 'Settings',
   done: 'Done',
@@ -50,6 +64,10 @@ export const en: Translations = {
   reimportCustomWav: 'Re-import Custom WAV',
   hapticFeedback: 'Haptic Feedback',
   hapticFeedbackSub: 'Per-beat vibration in foreground only',
+  musicConflict: 'When other music plays',
+  playTogether: 'Play together',
+  pauseMetronome: 'Pause metronome',
+  pausedForMusic: 'Paused for other audio. Tap Start run to resume.',
   beatSound: 'Beat Sound',
   beatSoundSub: 'Mute playback while keeping beat state',
   volume: 'Volume',

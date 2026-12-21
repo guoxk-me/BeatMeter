@@ -15,7 +15,8 @@ interface BPMDisplayProps {
   onSettingsPress: () => void;
   onBpmChange: (value: number) => void;
   availableHeight?: number;
-  tapBpmLabel?: string;
+  tapBpmLabel: string;
+  cadenceUnit: string;
 }
 
 export const BPMDisplay: React.FC<BPMDisplayProps> = ({
@@ -27,6 +28,7 @@ export const BPMDisplay: React.FC<BPMDisplayProps> = ({
   onBpmChange,
   availableHeight,
   tapBpmLabel,
+  cadenceUnit,
 }) => {
   const pulseScale   = useRef(new Animated.Value(1)).current;
   const pulseOpacity = useRef(new Animated.Value(0)).current;
@@ -78,7 +80,7 @@ export const BPMDisplay: React.FC<BPMDisplayProps> = ({
           hitSlop={8}
         >
           <Ionicons name="hand-left-outline" size={14} color={colors.primary} style={styles.topBtnIcon} />
-          <Text style={styles.topBtnText}>{tapBpmLabel ?? 'TAP BPM'}</Text>
+          <Text style={styles.topBtnText}>{tapBpmLabel}</Text>
         </Pressable>
         <Pressable
           style={({ pressed }) => [styles.topBtn, styles.settingsBtn, pressed && styles.topBtnPressed]}
@@ -117,7 +119,7 @@ export const BPMDisplay: React.FC<BPMDisplayProps> = ({
           >
             {bpm}
           </Animated.Text>
-          <Text style={styles.bpmUnit}>BPM</Text>
+          <Text style={styles.bpmUnit}>{cadenceUnit}</Text>
         </View>
 
         <View style={styles.beatIndicatorOffset}>
@@ -199,7 +201,7 @@ const styles = StyleSheet.create({
   bpmUnit: {
     fontSize: 15,
     fontWeight: '700' as const,
-    letterSpacing: 3,
+    letterSpacing: 0.5,
     color: colors.textSecondary,
     marginTop: 2,
   },

@@ -8,6 +8,23 @@ final class Metronome: ObservableObject {
     @Published private(set) var isPlaying = false
     @Published private(set) var isImporting = false
     @Published private(set) var beat = 0
+    @Published private(set) var isPausedForMusic = false
+    @Published var shouldPauseForMusic: Bool {
+        didSet {
+            guard oldValue != shouldPauseForMusic else { return }
+            defaults.set(shouldPauseForMusic, forKey: "pauseForMusic")
+            guard isPlaying else {
+                isPausedForMusic = false
+                return
+            }
+            do {
+                _ = try activateAudioSession(changingPolicy: true)
+            } catch {
+                stop()
+                playbackFailed = true
+            }
+        }
+    }
     @Published var playbackFailed = false
     @Published private(set) var customName: String?
     @Published private(set) var bpm: Int
@@ -44,6 +61,7 @@ final class Metronome: ObservableObject {
         saved.register(defaults: ["tempo": 170, "haptics": true, "sound": true, "volume": 1.0])
         bpm = min(220, max(40, saved.integer(forKey: "tempo")))
         hasHaptics = saved.bool(forKey: "haptics")
+        shouldPauseForMusic = saved.bool(forKey: "pauseForMusic")
         hasSound = saved.bool(forKey: "sound")
         volume = min(1, max(0, saved.double(forKey: "volume")))
         let hasCustomFile = (try? Self.customURL).map { FileManager.default.fileExists(atPath: $0.path) } ?? false
@@ -97,15 +115,33 @@ final class Metronome: ObservableObject {
         select(.custom)
     }
 
+    private func activateAudioSession(changingPolicy: Bool = false) throws -> Bool {
+        let session = AVAudioSession.sharedInstance()
+        if shouldPauseForMusic {
+            if session.isOtherAudioPlaying || session.secondaryAudioShouldBeSilencedHint {
+                pauseForOtherAudio()
+                return false
+            }
+            #if targetEnvironment(simulator)
+            // Simulator cannot reliably report competing sessions. Yield on the explicit switch.
+            if changingPolicy {
+                pauseForOtherAudio()
+                return false
+            }
+            #endif
+        }
+        try session.setCategory(.playback, mode: .default, options: shouldPauseForMusic ? [] : .mixWithOthers)
+        try session.setActive(true)
+        return true
+    }
+
     func play() {
         tempoUpdate?.cancel()
         do {
+            guard try activateAudioSession() else { return }
             if voiceSamples.isEmpty {
                 voiceSamples = voice == .custom ? try BeatAudio.readWav(at: Self.customURL) : voice.samples()
             }
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .default, options: .mixWithOthers)
-            try session.setActive(true)
             let next = try AVAudioPlayer(data: BeatAudio.bar(bpm: bpm, sound: voiceSamples))
             next.numberOfLoops = -1
             next.volume = hasSound ? Float(volume) : 0
@@ -114,6 +150,7 @@ final class Metronome: ObservableObject {
             guard next.play() else { throw CocoaError(.fileReadUnknown) }
             player = next
             isPlaying = true
+            isPausedForMusic = false
             playbackFailed = false
             beat = 0
             pulse()
@@ -124,7 +161,14 @@ final class Metronome: ObservableObject {
         }
     }
 
+    func pauseForOtherAudio() {
+        stop()
+        playbackFailed = false
+        isPausedForMusic = shouldPauseForMusic
+    }
+
     func stop() {
+        isPausedForMusic = false
         tempoUpdate?.cancel()
         timer?.invalidate()
         timer = nil

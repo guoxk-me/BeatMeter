@@ -17,6 +17,8 @@ interface SettingsPanelProps {
   hapticEnabled: boolean;
   soundEnabled: boolean;
   volume: number;
+  shouldPauseForMusic: boolean;
+  onMusicConflictChange: (shouldPause: boolean) => void;
   soundPresetId: string;
   customSoundName?: string | null;
   hasCustomSound: boolean;
@@ -44,6 +46,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   hapticEnabled,
   soundEnabled,
   volume,
+  shouldPauseForMusic,
+  onMusicConflictChange,
   soundPresetId,
   customSoundName,
   hasCustomSound,
@@ -81,6 +85,28 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}
         >
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>{t.musicConflict}</Text>
+            <View style={styles.chipWrap}>
+              {[false, true].map((shouldPause) => {
+                const selected = shouldPauseForMusic === shouldPause;
+                return (
+                  <Pressable
+                    key={String(shouldPause)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: selected }}
+                    style={[styles.soundChip, selected && styles.soundChipActive]}
+                    onPress={() => onMusicConflictChange(shouldPause)}
+                  >
+                    <Text style={[styles.soundChipLabel, selected && styles.soundChipLabelActive]}>
+                      {shouldPause ? t.pauseMetronome : t.playTogether}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>{t.sectionSound}</Text>
 
